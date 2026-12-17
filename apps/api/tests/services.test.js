@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll, afterEach, beforeEach } from 'vitest';
 import request from 'supertest';
+import mongoose from 'mongoose';
 import { createApp } from '../src/app.js';
+import { Incident } from '../src/models/Incident.js';
 import { Service } from '../src/models/Service.js';
 import { hashToken } from '../src/services/token.service.js';
 import { startTestDb, stopTestDb, clearTestDb } from './helpers/db.js';
@@ -105,6 +107,25 @@ describe('GET /api/services and /api/services/:id', () => {
     expect(res.body.services[0].tokenHash).toBeUndefined();
   });
 
+  it('counts only open incidents, per service', async () => {
+    const a = await createService({ name: 'a' });
+    await createService({ name: 'b' });
+    const aId = a.body.service.id;
+    const openedAt = new Date();
+    await Incident.create([
+      { serviceId: aId, ruleId: new mongoose.Types.ObjectId(), openedAt },
+      { serviceId: aId, ruleId: new mongoose.Types.ObjectId(), openedAt },
+      { serviceId: aId, ruleId: new mongoose.Types.ObjectId(), openedAt, status: 'resolved' },
+    ]);
+
+    const res = await request(app).get('/api/services').set('Authorization', owner.auth);
+
+    const countByName = Object.fromEntries(
+      res.body.services.map((s) => [s.name, s.openIncidentCount]),
+    );
+    expect(countByName).toEqual({ a: 2, b: 0 });
+  });
+
   it('returns one service by id, without the token', async () => {
     const created = await createService();
     const res = await request(app)
@@ -183,6 +204,23 @@ describe('DELETE /api/services/:id', () => {
 
     const after = await request(app).get(url).set('Authorization', owner.auth);
     expect(after.status).toBe(404);
+  });
+
+  it("also deletes the service's incidents, and only those", async () => {
+    const doomed = await createService({ name: 'doomed' });
+    const kept = await createService({ name: 'kept' });
+    const openedAt = new Date();
+    await Incident.create([
+      { serviceId: doomed.body.service.id, ruleId: new mongoose.Types.ObjectId(), openedAt },
+      { serviceId: kept.body.service.id, ruleId: new mongoose.Types.ObjectId(), openedAt },
+    ]);
+
+    await request(app)
+      .delete(`/api/services/${doomed.body.service.id}`)
+      .set('Authorization', owner.auth);
+
+    expect(await Incident.countDocuments({ serviceId: doomed.body.service.id })).toBe(0);
+    expect(await Incident.countDocuments({ serviceId: kept.body.service.id })).toBe(1);
   });
 });
 
