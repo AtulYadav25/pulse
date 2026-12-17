@@ -2,7 +2,7 @@ node_modules/
 dist/
 build/
 coverage/
-package-lock.json
+pnpm-lock.yaml
 
 # The project brief is kept exactly as written.
 project_readme.md
