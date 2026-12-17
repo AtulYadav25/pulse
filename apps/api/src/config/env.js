@@ -17,6 +17,8 @@ const envSchema = z.object({
   EVAL_INTERVAL_MS: z.coerce.number().int().min(1000).default(10000),
   STALE_AFTER_SECONDS: z.coerce.number().int().min(1).default(60),
   ALERT_WEBHOOK_URL: z.preprocess(emptyToUndefined, z.url().optional()),
+  // Register and login requests allowed per IP per minute.
+  AUTH_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(10),
 });
 
 /**

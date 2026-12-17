@@ -9,12 +9,14 @@ import ingestRoutes from './routes/ingest.routes.js';
 import ruleRoutes from './routes/rule.routes.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { authRateLimit } from './middleware/rateLimit.js';
 
 /**
  * Builds the Express app without starting a server.
  * server.js calls listen() on it; tests pass it straight to Supertest.
+ * Options exist only so tests can override config values.
  */
-export function createApp() {
+export function createApp({ authRateLimitPerMinute = config.AUTH_RATE_LIMIT_PER_MINUTE } = {}) {
   const app = express();
 
   // Security headers (also removes the X-Powered-By header).
@@ -25,7 +27,7 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api/health', healthRoutes);
-  app.use('/api/auth', authRoutes);
+  app.use('/api/auth', authRateLimit(authRateLimitPerMinute), authRoutes);
   app.use('/api/services', serviceRoutes);
   app.use('/api/ingest', ingestRoutes);
   app.use('/api/rules', ruleRoutes);
