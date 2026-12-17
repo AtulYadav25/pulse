@@ -3,14 +3,10 @@ import { Incident } from '../models/Incident.js';
 import { Metric } from '../models/Metric.js';
 import { Rule } from '../models/Rule.js';
 import { Service } from '../models/Service.js';
+import { createWebhookNotifier } from '../services/alert.service.js';
 import { evaluateRule } from './evaluateRule.js';
 
 const DUPLICATE_KEY = 11000;
-
-// Temporary default until the webhook notifier exists: only logs the alert.
-export async function logNotifier({ event, service, message }) {
-  console.log(`[alert] ${event} ${service.name}: ${message}`);
-}
 
 /**
  * One pass of the evaluator: apply every enabled rule, open/resolve incidents,
@@ -19,7 +15,7 @@ export async function logNotifier({ event, service, message }) {
  */
 export async function runEvaluationTick({
   now = new Date(),
-  notifier = logNotifier,
+  notifier = createWebhookNotifier(),
   staleAfterSeconds = config.STALE_AFTER_SECONDS,
 } = {}) {
   const summary = { opened: 0, resolved: 0, notifyFailures: 0 };
@@ -35,9 +31,9 @@ export async function runEvaluationTick({
   const openByRuleId = new Map(openIncidents.map((inc) => [inc.ruleId.toString(), inc]));
 
   // Called only AFTER the change is saved. A failing notifier is recorded, never thrown.
-  async function notify(event, incident, service, rule, message) {
+  async function notify(event, incident, service, rule, message, value = null) {
     try {
-      await notifier({ event, service, rule, incident, message });
+      await notifier({ event, service, rule, incident, message, value });
     } catch (err) {
       summary.notifyFailures += 1;
       await Incident.updateOne({ _id: incident._id }, { $set: { notifyError: err.message } });
@@ -60,10 +56,10 @@ export async function runEvaluationTick({
       throw err;
     }
     summary.opened += 1;
-    await notify('incident.opened', incident, service, rule, result.message);
+    await notify('incident.opened', incident, service, rule, result.message, result.value);
   }
 
-  async function resolveIncident(incident, service, rule, message) {
+  async function resolveIncident(incident, service, rule, message, value = null) {
     // Only flips an incident that is still open, so only one caller ever notifies.
     const resolved = await Incident.findOneAndUpdate(
       { _id: incident._id, status: 'open' },
@@ -72,7 +68,7 @@ export async function runEvaluationTick({
     );
     if (!resolved) return;
     summary.resolved += 1;
-    await notify('incident.resolved', resolved, service, rule, message);
+    await notify('incident.resolved', resolved, service, rule, message, value);
   }
 
   // 2. Orphans: open incidents whose rule was disabled or deleted get closed, with an alert.
@@ -118,7 +114,9 @@ export async function runEvaluationTick({
           staleAfterSeconds,
         });
         if (result.action === 'open') await openIncident(service, rule, result);
-        if (result.action === 'close') await resolveIncident(open, service, rule, result.message);
+        if (result.action === 'close') {
+          await resolveIncident(open, service, rule, result.message, result.value);
+        }
       }
     } catch (err) {
       console.error(`[evaluator] service ${serviceId} failed:`, err.message);

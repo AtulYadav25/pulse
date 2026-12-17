@@ -16,6 +16,7 @@ Pulse is a small monitoring and alerting app. These are the limits it has on pur
 - **Webhooks only.** There is no email or SMS.
 - **One alert when an incident opens and one when it resolves.** There are no repeat or escalating reminders while it stays open.
 - **No retries.** If a webhook fails or times out, the failure is stored on the incident (`notifyError`) and the alert is not sent again.
+- **Webhook URLs are not restricted to public addresses.** The API sends a POST to whatever http(s) URL the user enters, which could point to an internal address (a server-side request forgery risk). That is acceptable for a single-user demo. A shared deployment should block private and link-local addresses.
 
 ## Data
 - Metrics are kept at full resolution for 7 days (TTL index), with no downsampling.
