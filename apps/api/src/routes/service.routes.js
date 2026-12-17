@@ -12,6 +12,8 @@ import { authJwt } from '../middleware/authJwt.js';
 import { validate } from '../middleware/validate.js';
 import { createServiceSchema, updateServiceSchema } from '../validation/service.schemas.js';
 import { metricsQuerySchema } from '../validation/ingest.schemas.js';
+import { create as createRule, list as listRules } from '../controllers/rule.controller.js';
+import { createRuleSchema } from '../validation/rule.schemas.js';
 
 const router = Router();
 
@@ -25,5 +27,7 @@ router.patch('/:id', validate({ body: updateServiceSchema }), update);
 router.delete('/:id', remove);
 router.post('/:id/rotate-token', rotateToken);
 router.get('/:id/metrics', validate({ query: metricsQuerySchema }), metrics);
+router.post('/:id/rules', validate({ body: createRuleSchema }), createRule);
+router.get('/:id/rules', listRules);
 
 export default router;

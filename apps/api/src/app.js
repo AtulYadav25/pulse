@@ -6,6 +6,7 @@ import healthRoutes from './routes/health.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import serviceRoutes from './routes/service.routes.js';
 import ingestRoutes from './routes/ingest.routes.js';
+import ruleRoutes from './routes/rule.routes.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -27,6 +28,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/services', serviceRoutes);
   app.use('/api/ingest', ingestRoutes);
+  app.use('/api/rules', ruleRoutes);
 
   // Order matters: these two run only if no route above answered.
   app.use('/api', notFoundHandler);
