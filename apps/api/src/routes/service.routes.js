@@ -3,6 +3,7 @@ import {
   create,
   get,
   list,
+  metrics,
   remove,
   rotateToken,
   update,
@@ -10,6 +11,7 @@ import {
 import { authJwt } from '../middleware/authJwt.js';
 import { validate } from '../middleware/validate.js';
 import { createServiceSchema, updateServiceSchema } from '../validation/service.schemas.js';
+import { metricsQuerySchema } from '../validation/ingest.schemas.js';
 
 const router = Router();
 
@@ -22,5 +24,6 @@ router.get('/:id', get);
 router.patch('/:id', validate({ body: updateServiceSchema }), update);
 router.delete('/:id', remove);
 router.post('/:id/rotate-token', rotateToken);
+router.get('/:id/metrics', validate({ query: metricsQuerySchema }), metrics);
 
 export default router;

@@ -1,14 +1,15 @@
 import { User } from '../models/User.js';
 import { verifyToken } from '../services/auth.service.js';
 import { unauthorized } from '../utils/AppError.js';
+import { readBearerToken } from '../utils/bearerToken.js';
 
 /**
  * Protects a route: requires "Authorization: Bearer <JWT>" and puts the user on req.user.
  * Anything wrong (no header, bad or expired token, deleted user) is a 401.
  */
 export async function authJwt(req, res, next) {
-  const [scheme, token] = (req.get('Authorization') ?? '').split(' ');
-  if (scheme !== 'Bearer' || !token) {
+  const token = readBearerToken(req);
+  if (!token) {
     return next(unauthorized());
   }
 

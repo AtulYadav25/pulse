@@ -1,3 +1,4 @@
+import { Metric } from '../models/Metric.js';
 import { Service } from '../models/Service.js';
 import { conflict, notFound } from '../utils/AppError.js';
 import { generateServiceToken, hashToken, tokenPrefix } from './token.service.js';
@@ -67,7 +68,8 @@ export async function updateService(ownerId, serviceId, changes) {
 export async function deleteService(ownerId, serviceId) {
   const service = await Service.findOneAndDelete({ _id: serviceId, ownerId });
   if (!service) throw notFound('Service not found');
-  // Metrics (Task 5), rules (Task 6) and incidents (Step 2) are deleted here as they are added.
+  // Remove everything that belongs to the service. Rules (Task 6) and incidents (Step 2) join here.
+  await Metric.deleteMany({ serviceId: service._id });
 }
 
 /** Issues a new token. The old one stops working at once, because its hash is replaced. */

@@ -6,6 +6,7 @@ import {
   rotateServiceToken,
   updateService,
 } from '../services/service.service.js';
+import { listRecentMetrics } from '../services/metric.service.js';
 
 // All routes run after authJwt, so req.user is the logged-in user.
 
@@ -40,4 +41,10 @@ export async function remove(req, res) {
 export async function rotateToken(req, res) {
   const { service, token } = await rotateServiceToken(req.user._id, req.params.id);
   res.json({ service, token });
+}
+
+// GET /api/services/:id/metrics?minutes=30 -> 200 { metrics }   (oldest first, at most 500)
+export async function metrics(req, res) {
+  const { minutes } = req.validatedQuery;
+  res.json({ metrics: await listRecentMetrics(req.user._id, req.params.id, minutes) });
 }
