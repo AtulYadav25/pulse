@@ -1,0 +1,7 @@
+{
+  "name": "@pulse/sample-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiny Express app that uses pulse-agent, for demos and end-to-end tests",
+  "type": "module"
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+build/
+coverage/
+
+project_readme.md
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

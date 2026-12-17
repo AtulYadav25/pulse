@@ -1,0 +1,7 @@
+{
+  "name": "@pulse/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulse API: Express + MongoDB, ingest, rules, incidents and the evaluator loop",
+  "type": "module"
+}

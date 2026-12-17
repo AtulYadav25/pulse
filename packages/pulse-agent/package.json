@@ -1,0 +1,7 @@
+{
+  "name": "pulse-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent library that reports a Node app's metrics to Pulse every 10 seconds",
+  "type": "module"
+}

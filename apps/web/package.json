@@ -1,0 +1,7 @@
+{
+  "name": "@pulse/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulse dashboard: React + Vite",
+  "type": "module"
+}
