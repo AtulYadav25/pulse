@@ -3,5 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Agent library that reports a Node app's metrics to Pulse every 10 seconds",
-  "type": "module"
+  "type": "module",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
 }

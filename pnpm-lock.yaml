@@ -65,7 +65,11 @@ importers:
 
   apps/web: {}
 
-  packages/pulse-agent: {}
+  packages/pulse-agent:
+    devDependencies:
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7
 
 packages:
 
