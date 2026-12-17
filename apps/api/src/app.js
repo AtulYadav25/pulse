@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.routes.js';
 import serviceRoutes from './routes/service.routes.js';
 import ingestRoutes from './routes/ingest.routes.js';
 import ruleRoutes from './routes/rule.routes.js';
+import incidentRoutes from './routes/incident.routes.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { authRateLimit } from './middleware/rateLimit.js';
@@ -31,6 +32,7 @@ export function createApp({ authRateLimitPerMinute = config.AUTH_RATE_LIMIT_PER_
   app.use('/api/services', serviceRoutes);
   app.use('/api/ingest', ingestRoutes);
   app.use('/api/rules', ruleRoutes);
+  app.use('/api/incidents', incidentRoutes);
 
   // Order matters: these two run only if no route above answered.
   app.use('/api', notFoundHandler);

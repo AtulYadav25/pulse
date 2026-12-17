@@ -14,6 +14,8 @@ import { createServiceSchema, updateServiceSchema } from '../validation/service.
 import { metricsQuerySchema } from '../validation/ingest.schemas.js';
 import { create as createRule, list as listRules } from '../controllers/rule.controller.js';
 import { createRuleSchema } from '../validation/rule.schemas.js';
+import { listForService as listIncidents } from '../controllers/incident.controller.js';
+import { incidentsQuerySchema } from '../validation/incident.schemas.js';
 
 const router = Router();
 
@@ -29,5 +31,6 @@ router.post('/:id/rotate-token', rotateToken);
 router.get('/:id/metrics', validate({ query: metricsQuerySchema }), metrics);
 router.post('/:id/rules', validate({ body: createRuleSchema }), createRule);
 router.get('/:id/rules', listRules);
+router.get('/:id/incidents', validate({ query: incidentsQuerySchema }), listIncidents);
 
 export default router;
