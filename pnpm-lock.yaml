@@ -61,7 +61,18 @@ importers:
         specifier: ^3.0.0
         version: 3.2.7
 
-  apps/sample-app: {}
+  apps/sample-app:
+    dependencies:
+      express:
+        specifier: ^5.1.0
+        version: 5.3.0
+      pulse-agent:
+        specifier: workspace:*
+        version: link:../../packages/pulse-agent
+    devDependencies:
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7
 
   apps/web: {}
 

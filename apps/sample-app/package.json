@@ -3,5 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "description": "Tiny Express app that uses pulse-agent, for demos and end-to-end tests",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "start": "node --expose-gc src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pulse-agent": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
 }
