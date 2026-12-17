@@ -16,6 +16,10 @@ describe('parseEnv', () => {
     expect(config.ALERT_WEBHOOK_URL).toBeUndefined();
   });
 
+  it('defaults NODE_ENV to production, so error details stay hidden unless asked for', () => {
+    expect(parseEnv(validEnv).NODE_ENV).toBe('production');
+  });
+
   it('turns numeric strings from .env into numbers', () => {
     const config = parseEnv({ ...validEnv, PORT: '5000', EVAL_INTERVAL_MS: '2000' });
 

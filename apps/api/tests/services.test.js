@@ -80,6 +80,17 @@ describe('POST /api/services', () => {
   });
 });
 
+describe('webhook URL length', () => {
+  it('returns 400 for a webhook URL longer than 2048 characters', async () => {
+    const res = await createService({
+      name: 'long-hook',
+      webhookUrl: `https://example.com/${'a'.repeat(2048)}`,
+    });
+
+    expect(res.status).toBe(400);
+  });
+});
+
 describe('GET /api/services and /api/services/:id', () => {
   it('lists only the owner services, without tokens, with an open-incident count', async () => {
     const other = await registerUser(app, 'other@example.com');

@@ -57,6 +57,12 @@ describe('POST /api/auth/register', () => {
     expect(paths).toEqual(expect.arrayContaining(['body.email', 'body.password']));
   });
 
+  it('returns 400 for an email longer than 254 characters', async () => {
+    const res = await register({ ...credentials, email: `${'a'.repeat(250)}@example.com` });
+
+    expect(res.status).toBe(400);
+  });
+
   it('returns 400 for a password longer than bcrypt can use (72 bytes)', async () => {
     const res = await register({ ...credentials, password: 'x'.repeat(73) });
 

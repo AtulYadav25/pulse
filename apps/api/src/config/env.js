@@ -6,7 +6,9 @@ import { z } from 'zod';
 const emptyToUndefined = (value) => (value === '' ? undefined : value);
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  // Defaults to production so a deployment that forgets NODE_ENV never shows stack traces.
+  // Local development sets NODE_ENV=development in .env.
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   MONGODB_URI: z.string().min(1, 'is required'),
   JWT_SECRET: z.string().min(32, 'must be at least 32 characters'),
