@@ -8,6 +8,9 @@ let mongod;
 export async function startTestDb() {
   mongod = await MongoMemoryServer.create();
   await connectDb(mongod.getUri());
+  // Mongoose builds indexes in the background. Wait for them, so unique-index tests
+  // (duplicate email, duplicate service name) do not race the index build.
+  await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
 }
 
 // Disconnect and delete the in-memory database. Call in afterAll.
