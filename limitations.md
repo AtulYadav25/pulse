@@ -1,11 +1,11 @@
 # Known Limitations
 
-Pulse is a small monitoring and alerting app. These are the limits it has on purpose, or has not solved yet.
+Pulse is a small monitoring and alerting app. These are its current limits.
 
 ## Scope
 
 - **Pulse does not manage infrastructure.** It detects problems and alerts. It does not restart, reroute or autoscale anything.
-- **No traces, and no log collection** (log collection is planned for Phase 2).
+- **No traces, and no log collection.**
 - **Single user per account.** There are no teams or roles.
 
 ## Evaluator
