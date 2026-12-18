@@ -7,6 +7,7 @@ import { Layout } from './components/Layout.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
+import { ServicePage } from './pages/ServicePage.jsx';
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
               }
             >
               <Route index element={<DashboardPage />} />
+              <Route path="services/:id" element={<ServicePage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

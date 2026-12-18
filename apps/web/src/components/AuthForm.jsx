@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FormField } from './FormField.jsx';
 
 /**
  * Email + password form shared by the login and register pages.
@@ -28,30 +29,29 @@ export function AuthForm({ title, submitLabel, onSubmit, isPending, error, passw
           </p>
         )}
 
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-invalid={Boolean(fieldErrors.email)}
-          required
-        />
-        {fieldErrors.email && <p className="field-error">{fieldErrors.email}</p>}
+        <FormField id="email" label="Email" error={fieldErrors.email}>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.email)}
+            required
+          />
+        </FormField>
 
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          autoComplete={passwordHint ? 'new-password' : 'current-password'}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          aria-invalid={Boolean(fieldErrors.password)}
-          required
-        />
-        {passwordHint && !fieldErrors.password && <p className="field-hint">{passwordHint}</p>}
-        {fieldErrors.password && <p className="field-error">{fieldErrors.password}</p>}
+        <FormField id="password" label="Password" error={fieldErrors.password} hint={passwordHint}>
+          <input
+            id="password"
+            type="password"
+            autoComplete={passwordHint ? 'new-password' : 'current-password'}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.password)}
+            required
+          />
+        </FormField>
 
         <button type="submit" className="button button-primary" disabled={isPending}>
           {isPending ? 'Please wait…' : submitLabel}
