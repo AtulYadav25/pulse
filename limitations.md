@@ -25,3 +25,10 @@ Pulse is a small monitoring and alerting app. These are the limits it has on pur
 ## Dashboard and auth
 - The dashboard polls every 5 seconds instead of receiving pushed updates.
 - The JWT is stored in `localStorage`. There are no refresh tokens, no password reset and no email verification.
+
+## Deployment
+- **No HTTPS.** The demo deployment serves the dashboard and API over plain HTTP through Nginx, so passwords and JWTs are not encrypted on the way. Port 80 is kept limited to known IPs. The fix is a domain name and a Let's Encrypt certificate (Certbot) on the same Nginx.
+- **The token Copy button needs HTTPS.** Browsers allow clipboard access only on https or localhost; on plain http the dashboard asks the user to select the token and copy it by hand.
+- **Nothing monitors Pulse itself.** If the API instance stops, no alert is sent. A real setup would add an outside uptime check on `/api/health`.
+- **The rate limit is kept in memory**, per API process: counts reset on restart and are not shared between instances.
+- **The API cannot run on a serverless platform** (such as Vercel). The evaluator is a loop that must run every 10 seconds between requests, so the API needs a long-running process.
