@@ -10,6 +10,7 @@ export function StatusBadge({ status }) {
   const { label, help } = STATUSES[status] ?? STATUSES.unknown;
   return (
     <span className={`badge badge-${status in STATUSES ? status : 'unknown'}`} title={help}>
+      <span className="badge-dot" aria-hidden="true" />
       {label}
     </span>
   );

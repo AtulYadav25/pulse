@@ -32,11 +32,11 @@ export function ServicePage() {
 
   return (
     <section>
-      <p>
+      <p className="crumb">
         <Link to="/">← All services</Link>
       </p>
 
-      <div className="page-header">
+      <div className="page-header service-header">
         <div>
           <h1 className="service-title">
             {s.name} <StatusBadge status={s.status} />
@@ -58,7 +58,10 @@ export function ServicePage() {
       {/* key: rebuild every section when moving to another service, so no state is carried over. */}
       <div key={s.id}>
         <div className="card section">
-          <h2>Last {CHART_MINUTES} minutes</h2>
+          <div className="section-head">
+            <h2>Metrics</h2>
+            <span className="muted">Last {CHART_MINUTES} minutes · one sample every 10 s</span>
+          </div>
           <MetricsChart serviceId={s.id} />
         </div>
 

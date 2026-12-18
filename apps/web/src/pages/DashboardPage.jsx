@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useServices } from '../hooks/useServices.js';
 import { useNow } from '../hooks/useNow.js';
 import { AddServiceForm } from '../components/AddServiceForm.jsx';
@@ -16,7 +16,10 @@ export function DashboardPage() {
   return (
     <section>
       <div className="page-header">
-        <h1>Services</h1>
+        <div>
+          <h1>Services</h1>
+          <p className="muted page-sub">Every app reporting to Pulse, refreshed every 5 seconds.</p>
+        </div>
         {!adding && !created && (
           <button type="button" className="button button-primary" onClick={() => setAdding(true)}>
             Add service
@@ -49,6 +52,7 @@ export function DashboardPage() {
 /** The list with its loading, error and empty states. `query` is the useServices() result. */
 function ServiceList({ query }) {
   const now = useNow(5000);
+  const navigate = useNavigate();
 
   if (query.isPending) return <p className="muted">Loading services…</p>;
 
@@ -86,6 +90,8 @@ function ServiceList({ query }) {
         </p>
       )}
 
+      <SummaryTiles services={services} />
+
       <div className="card table-card">
         <table className="table">
           <thead>
@@ -99,7 +105,12 @@ function ServiceList({ query }) {
           </thead>
           <tbody>
             {services.map((service) => (
-              <tr key={service.id}>
+              <tr
+                key={service.id}
+                className="row-link"
+                // The name is a real link (keyboard, middle-click); the rest of the row clicks too.
+                onClick={(e) => !e.target.closest('a') && navigate(`/services/${service.id}`)}
+              >
                 <td>
                   <Link to={`/services/${service.id}`}>{service.name}</Link>
                 </td>
@@ -119,5 +130,30 @@ function ServiceList({ query }) {
         </table>
       </div>
     </>
+  );
+}
+
+/** Four numbers at the top of the dashboard: the whole fleet at a glance. */
+function SummaryTiles({ services }) {
+  const count = (status) => services.filter((s) => s.status === status).length;
+  const openIncidents = services.reduce((sum, s) => sum + s.openIncidentCount, 0);
+  const attention = count('degraded') + count('down');
+
+  const tiles = [
+    { label: 'Services', value: services.length },
+    { label: 'Healthy', value: count('healthy') },
+    { label: 'Degraded or down', value: attention, alert: attention > 0 },
+    { label: 'Open incidents', value: openIncidents, alert: openIncidents > 0 },
+  ];
+
+  return (
+    <div className="stat-grid">
+      {tiles.map((tile) => (
+        <div key={tile.label} className="card stat">
+          <div className="stat-label">{tile.label}</div>
+          <div className={`stat-value${tile.alert ? ' count-alert' : ''}`}>{tile.value}</div>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -9,6 +9,7 @@ export function Layout() {
     <>
       <header className="topbar">
         <Link to="/" className="brand">
+          <BrandMark />
           Pulse
         </Link>
         <div className="topbar-user">
@@ -22,5 +23,21 @@ export function Layout() {
         <Outlet />
       </main>
     </>
+  );
+}
+
+/** A heartbeat line: the logo. */
+export function BrandMark() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="brand-mark">
+      <path
+        d="M2 12h5l2.5-6 5 12 2.5-6H22"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

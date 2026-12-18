@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FormField } from './FormField.jsx';
+import { BrandMark } from './Layout.jsx';
 
 /**
  * Email + password form shared by the login and register pages.
@@ -21,6 +22,9 @@ export function AuthForm({ title, submitLabel, onSubmit, isPending, error, passw
   return (
     <main className="auth-page">
       <form className="card auth-card" onSubmit={handleSubmit} noValidate>
+        <div className="auth-brand">
+          <BrandMark /> Pulse
+        </div>
         <h1>{title}</h1>
 
         {error && (
