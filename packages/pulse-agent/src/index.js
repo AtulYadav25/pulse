@@ -73,7 +73,9 @@ export function createReporter({ endpoint, token }) {
         signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
       if (!res.ok) {
-        throw new Error(res.status === 401 ? 'token rejected (401)' : `Pulse answered ${res.status}`);
+        throw new Error(
+          res.status === 401 ? 'token rejected (401)' : `Pulse answered ${res.status}`,
+        );
       }
       if (failing) console.info('[pulse-agent] reconnected, sending metrics again');
       failing = false;

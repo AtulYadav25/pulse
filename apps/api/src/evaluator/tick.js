@@ -77,7 +77,12 @@ export async function runEvaluationTick({
     const service = serviceById.get(incident.serviceId.toString());
     if (!service) continue;
     try {
-      await resolveIncident(incident, service, null, `rule disabled or deleted: ${incident.message}`);
+      await resolveIncident(
+        incident,
+        service,
+        null,
+        `rule disabled or deleted: ${incident.message}`,
+      );
     } catch (err) {
       console.error(`[evaluator] could not resolve incident ${incident._id}:`, err.message);
     }

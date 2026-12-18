@@ -86,7 +86,14 @@ describe('createCpuMeter', () => {
 });
 
 describe('createReporter', () => {
-  const sample = { heapUsedMB: 50, rssMB: 90, systemMemUsedPercent: 60, cpuPercent: 3, loadAvg1: 0.4, uptimeSec: 10 };
+  const sample = {
+    heapUsedMB: 50,
+    rssMB: 90,
+    systemMemUsedPercent: 60,
+    cpuPercent: 3,
+    loadAvg1: 0.4,
+    uptimeSec: 10,
+  };
 
   it('POSTs the sample as JSON with the Bearer token to /api/ingest/metrics', async () => {
     const receiver = await startReceiver();

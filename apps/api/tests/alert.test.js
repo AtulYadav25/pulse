@@ -48,7 +48,9 @@ describe('buildAlertPayload', () => {
     const payload = buildAlertPayload(openedAlert());
 
     expect(payload.event).toBe('incident.opened');
-    expect(payload.text).toBe('🔴 [Pulse] checkout-api: heapUsedMB > 150 for 3 samples (now 182.4)');
+    expect(payload.text).toBe(
+      '🔴 [Pulse] checkout-api: heapUsedMB > 150 for 3 samples (now 182.4)',
+    );
     expect(payload.content).toBe(payload.text);
     expect(payload.data).toEqual({
       service: 'checkout-api',

@@ -53,7 +53,8 @@ export function evaluateRule({
   staleAfterSeconds,
 }) {
   let check = null;
-  if (rule.type === 'threshold') check = checkThreshold(rule, recentMetrics, now, staleAfterSeconds);
+  if (rule.type === 'threshold')
+    check = checkThreshold(rule, recentMetrics, now, staleAfterSeconds);
   if (rule.type === 'heartbeat') check = checkHeartbeat(rule, lastSeenAt, now);
 
   if (!check) return { action: 'none' };
