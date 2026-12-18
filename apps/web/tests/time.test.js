@@ -1,5 +1,20 @@
 import { describe, it, expect } from 'vitest';
-import { timeAgo } from '../src/utils/time.js';
+import { formatDuration, timeAgo } from '../src/utils/time.js';
+
+describe('formatDuration', () => {
+  it.each([
+    [0, '0s'],
+    [45, '45s'],
+    [60, '1 min'],
+    [200, '3 min 20s'],
+    [3600, '1 h'],
+    [7500, '2 h 5 min'],
+    [86400, '1 d'],
+    [97200, '1 d 3 h'],
+  ])('%i seconds -> %s', (seconds, expected) => {
+    expect(formatDuration(seconds)).toBe(expected);
+  });
+});
 
 const NOW = Date.parse('2026-12-18T12:00:00Z');
 const secondsBefore = (s) => new Date(NOW - s * 1000).toISOString();

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { queryClient } from './api/queryClient.js';
@@ -7,7 +8,12 @@ import { Layout } from './components/Layout.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
-import { ServicePage } from './pages/ServicePage.jsx';
+
+// The service page carries the chart library (most of the bundle), so it is downloaded only
+// when a service is opened: the login page and the dashboard load faster.
+const ServicePage = lazy(() =>
+  import('./pages/ServicePage.jsx').then((module) => ({ default: module.ServicePage })),
+);
 
 export function App() {
   return (
@@ -29,7 +35,14 @@ export function App() {
               }
             >
               <Route index element={<DashboardPage />} />
-              <Route path="services/:id" element={<ServicePage />} />
+              <Route
+                path="services/:id"
+                element={
+                  <Suspense fallback={<p className="page-message">Loading…</p>}>
+                    <ServicePage />
+                  </Suspense>
+                }
+              />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
