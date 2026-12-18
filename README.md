@@ -8,9 +8,15 @@ You set the rules, and Pulse notifies you when one is broken. For example:
 - "If RAM (heap) usage is above 160 MB, notify me." Pulse does.
 - "If the app is down for more than 30 seconds, notify me." Pulse does.
 
+
+
+
+
 You get **one alert when the problem starts and one when it is resolved**, not a flood of messages.
 
-**Demo video:** _add link_ · **Live demo:** _add link_
+**Demo video:** 
+
+https://github.com/user-attachments/assets/7a128b1b-0945-437b-b50e-c5d75b990cc9
 
 ## What's inside
 
@@ -141,7 +147,8 @@ pnpm format:check
 
 ## Screenshots
 
-_Add screenshots here._
+<img width="1920" height="1080" alt="Screenshot 2026-12-18 221250" src="https://github.com/user-attachments/assets/a8ea7048-393c-42e4-8638-c35c99058375" />
+
 
 <!--
 ![Dashboard](screenshots/dashboard.png)
