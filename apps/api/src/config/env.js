@@ -19,6 +19,12 @@ const envSchema = z.object({
   ALERT_WEBHOOK_URL: z.preprocess(emptyToUndefined, z.url().optional()),
   // Register and login requests allowed per IP per minute.
   AUTH_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(10),
+  // How many reverse proxies (e.g. Nginx) sit in front of the API. 0 = none: the client IP is
+  // the connection's address. Behind one Nginx, set 1 so Express reads the real client IP
+  // from X-Forwarded-For; otherwise every visitor looks like 127.0.0.1 and shares one
+  // rate-limit budget. Never set it higher than the real number of proxies: the extra
+  // X-Forwarded-For entries would come from the client and could be faked.
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
 });
 
 /**

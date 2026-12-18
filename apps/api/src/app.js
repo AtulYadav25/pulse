@@ -17,8 +17,14 @@ import { authRateLimit } from './middleware/rateLimit.js';
  * server.js calls listen() on it; tests pass it straight to Supertest.
  * Options exist only so tests can override config values.
  */
-export function createApp({ authRateLimitPerMinute = config.AUTH_RATE_LIMIT_PER_MINUTE } = {}) {
+export function createApp({
+  authRateLimitPerMinute = config.AUTH_RATE_LIMIT_PER_MINUTE,
+  trustProxy = config.TRUST_PROXY,
+} = {}) {
   const app = express();
+
+  // Number of proxies to trust for req.ip (see TRUST_PROXY in config/env.js).
+  app.set('trust proxy', trustProxy);
 
   // Security headers (also removes the X-Powered-By header).
   app.use(helmet());

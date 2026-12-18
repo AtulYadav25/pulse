@@ -14,6 +14,12 @@ describe('parseEnv', () => {
     expect(config.EVAL_INTERVAL_MS).toBe(10000);
     expect(config.STALE_AFTER_SECONDS).toBe(60);
     expect(config.ALERT_WEBHOOK_URL).toBeUndefined();
+    expect(config.TRUST_PROXY).toBe(0); // no proxy trusted unless asked for
+  });
+
+  it('accepts TRUST_PROXY=1 for one reverse proxy, and rejects a negative value', () => {
+    expect(parseEnv({ ...validEnv, TRUST_PROXY: '1' }).TRUST_PROXY).toBe(1);
+    expect(() => parseEnv({ ...validEnv, TRUST_PROXY: '-1' })).toThrow(/TRUST_PROXY/);
   });
 
   it('defaults NODE_ENV to production, so error details stay hidden unless asked for', () => {
