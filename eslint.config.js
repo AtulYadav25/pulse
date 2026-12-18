@@ -1,6 +1,8 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import prettier from 'eslint-config-prettier';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
 
 export default [
   // Files ESLint should never look at.
@@ -11,10 +13,10 @@ export default [
   // ESLint's recommended rules catch real bugs (unused variables, undefined names, ...).
   js.configs.recommended,
 
-  // All code so far is Node.js using ES modules.
-  // Browser and React settings for apps/web are added in Step 4.
+  // The API, agent, sample app and config files: Node.js using ES modules.
   {
     files: ['**/*.js'],
+    ignores: ['apps/web/src/**'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -24,6 +26,26 @@ export default [
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+
+  // The dashboard (apps/web/src): React in the browser.
+  {
+    files: ['apps/web/src/**/*.{js,jsx}'],
+    plugins: { react, 'react-hooks': reactHooks },
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: { ...globals.browser },
+    },
+    settings: { react: { version: 'detect' } },
+    rules: {
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // Counts components used only in JSX (<LoginPage />) as used.
+      'react/jsx-uses-vars': 'error',
+      // Hook rules: hooks only at the top level, and complete effect dependencies.
+      ...reactHooks.configs.flat.recommended.rules,
     },
   },
 
