@@ -1,0 +1,9 @@
+# Keep LF line endings in the repository and in every checkout, on every OS.
+# Prettier expects LF; without this, Windows checkouts get CRLF and every file "fails" format checks.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
